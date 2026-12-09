@@ -1,6 +1,6 @@
 import iso from "iso-3166-2";
 
-import { getHeader } from "@tanstack/react-start/server";
+import { getRequestHeader } from "@tanstack/react-start/server";
 
 import { openMaxmind } from "@/lib/maxmind";
 
@@ -16,7 +16,7 @@ const IP_HEADER_PRIORITY = [
 
 export function getIPAddress() {
   for (const header of IP_HEADER_PRIORITY) {
-    const value = getHeader(header);
+    const value = getRequestHeader(header);
     if (typeof value === "string") {
       const ip = value.split(",")[0].trim();
       if (ip) return ip;
@@ -42,12 +42,14 @@ function extractLocationFromHeaders(
   regionKey = "region",
   regionIsCode = false,
 ) {
-  const countryCode = getHeader(`${prefix}-${countryKey}`)?.toLowerCase();
+  const countryCode = getRequestHeader(
+    `${prefix}-${countryKey}`,
+  )?.toLowerCase();
   if (!countryCode) return null;
-  const regionValue = getHeader(`${prefix}-${regionKey}`);
+  const regionValue = getRequestHeader(`${prefix}-${regionKey}`);
   return {
     country: getCountryName(countryCode),
-    city: getHeader(`${prefix}-${cityKey}`),
+    city: getRequestHeader(`${prefix}-${cityKey}`),
     region: regionIsCode
       ? getRegionName(countryCode, regionValue)
       : regionValue,

@@ -3,53 +3,64 @@ import fs from "fs";
 import { Readable } from "stream";
 import { pipeline } from "stream/promises";
 
-import { json } from "@tanstack/react-start";
-import { createAPIFileRoute } from "@tanstack/react-start/api";
+import { createFileRoute } from "@tanstack/react-router";
 
 import { db } from "@/config/db";
 
-export const APIRoute = createAPIFileRoute("/api/upload")({
-  POST: async ({ request }) => {
-    const formData = await request.formData();
-    const file = formData.get("file") as File;
+export const Route = createFileRoute("/api/upload")({
+  server: {
+    handlers: ({ createHandlers }) =>
+      createHandlers({
+        POST: {
+          handler: async ({ request }) => {
+            const formData = await request.formData();
+            const file = formData.get("file") as File;
 
-    if (!file || file.size === 0) {
-      return json({ status: "ERROR", message: "No file uploaded" });
-    }
+            if (!file || file.size === 0) {
+              return Response.json({
+                status: "ERROR",
+                message: "No file uploaded",
+              });
+            }
 
-    const hash = crypto.randomBytes(10).toString("hex");
-    const fileName = `${hash}-${file.name}`;
-    const uploadedFilePath = `./public/uploads/${fileName}`;
-    const fileURL = `/api/public/uploads/${fileName}`;
+            const hash = crypto.randomBytes(10).toString("hex");
+            const fileName = `${hash}-${file.name}`;
+            const uploadedFilePath = `./public/uploads/${fileName}`;
+            const fileURL = `/api/public/uploads/${fileName}`;
 
-    try {
-      const asyncIterable = await readableStreamToAsyncIterable(file.stream());
-      const nodeStream = Readable.from(asyncIterable);
-      const fileStream = fs.createWriteStream(uploadedFilePath);
+            try {
+              const asyncIterable = await readableStreamToAsyncIterable(
+                file.stream(),
+              );
+              const nodeStream = Readable.from(asyncIterable);
+              const fileStream = fs.createWriteStream(uploadedFilePath);
 
-      await pipeline(nodeStream, fileStream);
+              await pipeline(nodeStream, fileStream);
 
-      const values = await db
-        .insertInto("uploadedFiles")
-        .values({
-          name: fileName,
-          fileType: file.type,
-          url: fileURL,
-        })
-        .returningAll()
-        .executeTakeFirst();
+              const values = await db
+                .insertInto("uploadedFiles")
+                .values({
+                  name: fileName,
+                  fileType: file.type,
+                  url: fileURL,
+                })
+                .returningAll()
+                .executeTakeFirst();
 
-      return json({
-        message: "File Uploaded successfully.",
-        status: "SUCCESS",
-        details: values,
-      });
-    } catch {
-      return json({
-        message: `Error occured while uploading. Please try again.`,
-        status: "ERROR",
-      });
-    }
+              return Response.json({
+                message: "File Uploaded successfully.",
+                status: "SUCCESS",
+                details: values,
+              });
+            } catch {
+              return Response.json({
+                message: `Error occured while uploading. Please try again.`,
+                status: "ERROR",
+              });
+            }
+          },
+        },
+      }),
   },
 });
 

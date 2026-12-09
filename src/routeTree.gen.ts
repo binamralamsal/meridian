@@ -8,509 +8,753 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-// Import Routes
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as MainRouteRouteImport } from './routes/_main/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
+import { Route as MainIndexRouteImport } from './routes/_main/index'
+import { Route as MainAboutRouteImport } from './routes/_main/about'
+import { Route as MainAppointmentRouteImport } from './routes/_main/appointment'
+import { Route as MainBlogsRouteImport } from './routes/_main/blogs'
+import { Route as MainContactRouteImport } from './routes/_main/contact'
+import { Route as MainDoctorsRouteImport } from './routes/_main/doctors'
+import { Route as MainGalleriesRouteImport } from './routes/_main/galleries'
+import { Route as MainLoginRouteImport } from './routes/_main/login'
+import { Route as MainServicesRouteImport } from './routes/_main/services'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBlogCategoriesRouteImport } from './routes/admin/blog-categories'
+import { Route as AdminBlogsRouteImport } from './routes/admin/blogs'
+import { Route as AdminContactEntriesRouteImport } from './routes/admin/contact-entries'
+import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
+import { Route as AdminDoctorsRouteImport } from './routes/admin/doctors'
+import { Route as AdminGalleriesRouteImport } from './routes/admin/galleries'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as ApiHelloRouteImport } from './routes/api/hello'
+import { Route as ApiUploadRouteImport } from './routes/api/upload'
+import { Route as MainBlogsSlugRouteImport } from './routes/_main/blogs_.$slug'
+import { Route as MainDepartmentsSlugRouteImport } from './routes/_main/departments_.$slug'
+import { Route as MainDoctorsSlugRouteImport } from './routes/_main/doctors_.$slug'
+import { Route as MainGalleriesSlugRouteImport } from './routes/_main/galleries_.$slug'
+import { Route as AdminBlogCategoriesNewRouteImport } from './routes/admin/blog-categories_.new'
+import { Route as AdminBlogsNewRouteImport } from './routes/admin/blogs_.new'
+import { Route as AdminDepartmentsNewRouteImport } from './routes/admin/departments_.new'
+import { Route as AdminDoctorsNewRouteImport } from './routes/admin/doctors_.new'
+import { Route as AdminGalleriesNewRouteImport } from './routes/admin/galleries_.new'
+import { Route as AdminUsersIdRouteImport } from './routes/admin/users_.$id'
+import { Route as AdminUsersNewRouteImport } from './routes/admin/users_.new'
+import { Route as ApiPublicSplatRouteImport } from './routes/api/public.$'
+import { Route as AdminBlogCategoriesIdEditRouteImport } from './routes/admin/blog-categories_.$id.edit'
+import { Route as AdminBlogsIdEditRouteImport } from './routes/admin/blogs_.$id.edit'
+import { Route as AdminDepartmentsIdEditRouteImport } from './routes/admin/departments_.$id.edit'
+import { Route as AdminDoctorsIdEditRouteImport } from './routes/admin/doctors_.$id.edit'
+import { Route as AdminGalleriesIdEditRouteImport } from './routes/admin/galleries_.$id.edit'
 
-import { Route as rootRoute } from './routes/__root'
-import { Route as AdminRouteImport } from './routes/admin/route'
-import { Route as MainRouteImport } from './routes/_main/route'
-import { Route as AdminIndexImport } from './routes/admin/index'
-import { Route as MainIndexImport } from './routes/_main/index'
-import { Route as AdminUsersImport } from './routes/admin/users'
-import { Route as AdminGalleriesImport } from './routes/admin/galleries'
-import { Route as AdminDoctorsImport } from './routes/admin/doctors'
-import { Route as AdminDepartmentsImport } from './routes/admin/departments'
-import { Route as AdminContactEntriesImport } from './routes/admin/contact-entries'
-import { Route as AdminBlogsImport } from './routes/admin/blogs'
-import { Route as AdminBlogCategoriesImport } from './routes/admin/blog-categories'
-import { Route as MainServicesImport } from './routes/_main/services'
-import { Route as MainLoginImport } from './routes/_main/login'
-import { Route as MainGalleriesImport } from './routes/_main/galleries'
-import { Route as MainDoctorsImport } from './routes/_main/doctors'
-import { Route as MainContactImport } from './routes/_main/contact'
-import { Route as MainBlogsImport } from './routes/_main/blogs'
-import { Route as MainAppointmentImport } from './routes/_main/appointment'
-import { Route as MainAboutImport } from './routes/_main/about'
-import { Route as AdminUsersNewImport } from './routes/admin/users_.new'
-import { Route as AdminUsersIdImport } from './routes/admin/users_.$id'
-import { Route as AdminGalleriesNewImport } from './routes/admin/galleries_.new'
-import { Route as AdminDoctorsNewImport } from './routes/admin/doctors_.new'
-import { Route as AdminDepartmentsNewImport } from './routes/admin/departments_.new'
-import { Route as AdminBlogsNewImport } from './routes/admin/blogs_.new'
-import { Route as AdminBlogCategoriesNewImport } from './routes/admin/blog-categories_.new'
-import { Route as MainGalleriesSlugImport } from './routes/_main/galleries_.$slug'
-import { Route as MainDoctorsSlugImport } from './routes/_main/doctors_.$slug'
-import { Route as MainDepartmentsSlugImport } from './routes/_main/departments_.$slug'
-import { Route as MainBlogsSlugImport } from './routes/_main/blogs_.$slug'
-import { Route as AdminGalleriesIdEditImport } from './routes/admin/galleries_.$id.edit'
-import { Route as AdminDoctorsIdEditImport } from './routes/admin/doctors_.$id.edit'
-import { Route as AdminDepartmentsIdEditImport } from './routes/admin/departments_.$id.edit'
-import { Route as AdminBlogsIdEditImport } from './routes/admin/blogs_.$id.edit'
-import { Route as AdminBlogCategoriesIdEditImport } from './routes/admin/blog-categories_.$id.edit'
-
-// Create/Update Routes
-
-const AdminRouteRoute = AdminRouteImport.update({
+const MainRouteRoute = MainRouteRouteImport.update({
+  id: '/_main',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-
-const MainRouteRoute = MainRouteImport.update({
-  id: '/_main',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const AdminIndexRoute = AdminIndexImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const MainIndexRoute = MainIndexImport.update({
+const MainIndexRoute = MainIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const AdminUsersRoute = AdminUsersImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminGalleriesRoute = AdminGalleriesImport.update({
-  id: '/galleries',
-  path: '/galleries',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminDoctorsRoute = AdminDoctorsImport.update({
-  id: '/doctors',
-  path: '/doctors',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminDepartmentsRoute = AdminDepartmentsImport.update({
-  id: '/departments',
-  path: '/departments',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminContactEntriesRoute = AdminContactEntriesImport.update({
-  id: '/contact-entries',
-  path: '/contact-entries',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogsRoute = AdminBlogsImport.update({
-  id: '/blogs',
-  path: '/blogs',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogCategoriesRoute = AdminBlogCategoriesImport.update({
-  id: '/blog-categories',
-  path: '/blog-categories',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const MainServicesRoute = MainServicesImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainLoginRoute = MainLoginImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainGalleriesRoute = MainGalleriesImport.update({
-  id: '/galleries',
-  path: '/galleries',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainDoctorsRoute = MainDoctorsImport.update({
-  id: '/doctors',
-  path: '/doctors',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainContactRoute = MainContactImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainBlogsRoute = MainBlogsImport.update({
-  id: '/blogs',
-  path: '/blogs',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainAppointmentRoute = MainAppointmentImport.update({
-  id: '/appointment',
-  path: '/appointment',
-  getParentRoute: () => MainRouteRoute,
-} as any)
-
-const MainAboutRoute = MainAboutImport.update({
+const MainAboutRoute = MainAboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const AdminUsersNewRoute = AdminUsersNewImport.update({
-  id: '/users_/new',
-  path: '/users/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminUsersIdRoute = AdminUsersIdImport.update({
-  id: '/users_/$id',
-  path: '/users/$id',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminGalleriesNewRoute = AdminGalleriesNewImport.update({
-  id: '/galleries_/new',
-  path: '/galleries/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminDoctorsNewRoute = AdminDoctorsNewImport.update({
-  id: '/doctors_/new',
-  path: '/doctors/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminDepartmentsNewRoute = AdminDepartmentsNewImport.update({
-  id: '/departments_/new',
-  path: '/departments/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogsNewRoute = AdminBlogsNewImport.update({
-  id: '/blogs_/new',
-  path: '/blogs/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogCategoriesNewRoute = AdminBlogCategoriesNewImport.update({
-  id: '/blog-categories_/new',
-  path: '/blog-categories/new',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const MainGalleriesSlugRoute = MainGalleriesSlugImport.update({
-  id: '/galleries_/$slug',
-  path: '/galleries/$slug',
+const MainAppointmentRoute = MainAppointmentRouteImport.update({
+  id: '/appointment',
+  path: '/appointment',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const MainDoctorsSlugRoute = MainDoctorsSlugImport.update({
-  id: '/doctors_/$slug',
-  path: '/doctors/$slug',
+const MainBlogsRoute = MainBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const MainDepartmentsSlugRoute = MainDepartmentsSlugImport.update({
-  id: '/departments_/$slug',
-  path: '/departments/$slug',
+const MainContactRoute = MainContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const MainBlogsSlugRoute = MainBlogsSlugImport.update({
+const MainDoctorsRoute = MainDoctorsRouteImport.update({
+  id: '/doctors',
+  path: '/doctors',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const MainGalleriesRoute = MainGalleriesRouteImport.update({
+  id: '/galleries',
+  path: '/galleries',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const MainLoginRoute = MainLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const MainServicesRoute = MainServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminBlogCategoriesRoute = AdminBlogCategoriesRouteImport.update({
+  id: '/blog-categories',
+  path: '/blog-categories',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminBlogsRoute = AdminBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminContactEntriesRoute = AdminContactEntriesRouteImport.update({
+  id: '/contact-entries',
+  path: '/contact-entries',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDepartmentsRoute = AdminDepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDoctorsRoute = AdminDoctorsRouteImport.update({
+  id: '/doctors',
+  path: '/doctors',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminGalleriesRoute = AdminGalleriesRouteImport.update({
+  id: '/galleries',
+  path: '/galleries',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const ApiHelloRoute = ApiHelloRouteImport.update({
+  id: '/api/hello',
+  path: '/api/hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadRoute = ApiUploadRouteImport.update({
+  id: '/api/upload',
+  path: '/api/upload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MainBlogsSlugRoute = MainBlogsSlugRouteImport.update({
   id: '/blogs_/$slug',
   path: '/blogs/$slug',
   getParentRoute: () => MainRouteRoute,
 } as any)
-
-const AdminGalleriesIdEditRoute = AdminGalleriesIdEditImport.update({
+const MainDepartmentsSlugRoute = MainDepartmentsSlugRouteImport.update({
+  id: '/departments_/$slug',
+  path: '/departments/$slug',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const MainDoctorsSlugRoute = MainDoctorsSlugRouteImport.update({
+  id: '/doctors_/$slug',
+  path: '/doctors/$slug',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const MainGalleriesSlugRoute = MainGalleriesSlugRouteImport.update({
+  id: '/galleries_/$slug',
+  path: '/galleries/$slug',
+  getParentRoute: () => MainRouteRoute,
+} as any)
+const AdminBlogCategoriesNewRoute = AdminBlogCategoriesNewRouteImport.update({
+  id: '/blog-categories_/new',
+  path: '/blog-categories/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminBlogsNewRoute = AdminBlogsNewRouteImport.update({
+  id: '/blogs_/new',
+  path: '/blogs/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDepartmentsNewRoute = AdminDepartmentsNewRouteImport.update({
+  id: '/departments_/new',
+  path: '/departments/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDoctorsNewRoute = AdminDoctorsNewRouteImport.update({
+  id: '/doctors_/new',
+  path: '/doctors/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminGalleriesNewRoute = AdminGalleriesNewRouteImport.update({
+  id: '/galleries_/new',
+  path: '/galleries/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersIdRoute = AdminUsersIdRouteImport.update({
+  id: '/users_/$id',
+  path: '/users/$id',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersNewRoute = AdminUsersNewRouteImport.update({
+  id: '/users_/new',
+  path: '/users/new',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const ApiPublicSplatRoute = ApiPublicSplatRouteImport.update({
+  id: '/api/public/$',
+  path: '/api/public/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBlogCategoriesIdEditRoute =
+  AdminBlogCategoriesIdEditRouteImport.update({
+    id: '/blog-categories_/$id/edit',
+    path: '/blog-categories/$id/edit',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminBlogsIdEditRoute = AdminBlogsIdEditRouteImport.update({
+  id: '/blogs_/$id/edit',
+  path: '/blogs/$id/edit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDepartmentsIdEditRoute = AdminDepartmentsIdEditRouteImport.update({
+  id: '/departments_/$id/edit',
+  path: '/departments/$id/edit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDoctorsIdEditRoute = AdminDoctorsIdEditRouteImport.update({
+  id: '/doctors_/$id/edit',
+  path: '/doctors/$id/edit',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminGalleriesIdEditRoute = AdminGalleriesIdEditRouteImport.update({
   id: '/galleries_/$id/edit',
   path: '/galleries/$id/edit',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 
-const AdminDoctorsIdEditRoute = AdminDoctorsIdEditImport.update({
-  id: '/doctors_/$id/edit',
-  path: '/doctors/$id/edit',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminDepartmentsIdEditRoute = AdminDepartmentsIdEditImport.update({
-  id: '/departments_/$id/edit',
-  path: '/departments/$id/edit',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogsIdEditRoute = AdminBlogsIdEditImport.update({
-  id: '/blogs_/$id/edit',
-  path: '/blogs/$id/edit',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-const AdminBlogCategoriesIdEditRoute = AdminBlogCategoriesIdEditImport.update({
-  id: '/blog-categories_/$id/edit',
-  path: '/blog-categories/$id/edit',
-  getParentRoute: () => AdminRouteRoute,
-} as any)
-
-// Populate the FileRoutesByPath interface
+export interface FileRoutesByFullPath {
+  '/': typeof MainIndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/about': typeof MainAboutRoute
+  '/appointment': typeof MainAppointmentRoute
+  '/blogs': typeof MainBlogsRoute
+  '/contact': typeof MainContactRoute
+  '/doctors': typeof MainDoctorsRoute
+  '/galleries': typeof MainGalleriesRoute
+  '/login': typeof MainLoginRoute
+  '/services': typeof MainServicesRoute
+  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/contact-entries': typeof AdminContactEntriesRoute
+  '/admin/departments': typeof AdminDepartmentsRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/api/hello': typeof ApiHelloRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/admin/': typeof AdminIndexRoute
+  '/blogs/$slug': typeof MainBlogsSlugRoute
+  '/departments/$slug': typeof MainDepartmentsSlugRoute
+  '/doctors/$slug': typeof MainDoctorsSlugRoute
+  '/galleries/$slug': typeof MainGalleriesSlugRoute
+  '/admin/blog-categories/new': typeof AdminBlogCategoriesNewRoute
+  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/departments/new': typeof AdminDepartmentsNewRoute
+  '/admin/doctors/new': typeof AdminDoctorsNewRoute
+  '/admin/galleries/new': typeof AdminGalleriesNewRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/users/new': typeof AdminUsersNewRoute
+  '/api/public/$': typeof ApiPublicSplatRoute
+  '/admin/blog-categories/$id/edit': typeof AdminBlogCategoriesIdEditRoute
+  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/departments/$id/edit': typeof AdminDepartmentsIdEditRoute
+  '/admin/doctors/$id/edit': typeof AdminDoctorsIdEditRoute
+  '/admin/galleries/$id/edit': typeof AdminGalleriesIdEditRoute
+}
+export interface FileRoutesByTo {
+  '/about': typeof MainAboutRoute
+  '/appointment': typeof MainAppointmentRoute
+  '/blogs': typeof MainBlogsRoute
+  '/contact': typeof MainContactRoute
+  '/doctors': typeof MainDoctorsRoute
+  '/galleries': typeof MainGalleriesRoute
+  '/login': typeof MainLoginRoute
+  '/services': typeof MainServicesRoute
+  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/contact-entries': typeof AdminContactEntriesRoute
+  '/admin/departments': typeof AdminDepartmentsRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/api/hello': typeof ApiHelloRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/': typeof MainIndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/blogs/$slug': typeof MainBlogsSlugRoute
+  '/departments/$slug': typeof MainDepartmentsSlugRoute
+  '/doctors/$slug': typeof MainDoctorsSlugRoute
+  '/galleries/$slug': typeof MainGalleriesSlugRoute
+  '/admin/blog-categories/new': typeof AdminBlogCategoriesNewRoute
+  '/admin/blogs/new': typeof AdminBlogsNewRoute
+  '/admin/departments/new': typeof AdminDepartmentsNewRoute
+  '/admin/doctors/new': typeof AdminDoctorsNewRoute
+  '/admin/galleries/new': typeof AdminGalleriesNewRoute
+  '/admin/users/$id': typeof AdminUsersIdRoute
+  '/admin/users/new': typeof AdminUsersNewRoute
+  '/api/public/$': typeof ApiPublicSplatRoute
+  '/admin/blog-categories/$id/edit': typeof AdminBlogCategoriesIdEditRoute
+  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/departments/$id/edit': typeof AdminDepartmentsIdEditRoute
+  '/admin/doctors/$id/edit': typeof AdminDoctorsIdEditRoute
+  '/admin/galleries/$id/edit': typeof AdminGalleriesIdEditRoute
+}
+export interface FileRoutesById {
+  __root__: typeof rootRouteImport
+  '/_main': typeof MainRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/_main/about': typeof MainAboutRoute
+  '/_main/appointment': typeof MainAppointmentRoute
+  '/_main/blogs': typeof MainBlogsRoute
+  '/_main/contact': typeof MainContactRoute
+  '/_main/doctors': typeof MainDoctorsRoute
+  '/_main/galleries': typeof MainGalleriesRoute
+  '/_main/login': typeof MainLoginRoute
+  '/_main/services': typeof MainServicesRoute
+  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
+  '/admin/blogs': typeof AdminBlogsRoute
+  '/admin/contact-entries': typeof AdminContactEntriesRoute
+  '/admin/departments': typeof AdminDepartmentsRoute
+  '/admin/doctors': typeof AdminDoctorsRoute
+  '/admin/galleries': typeof AdminGalleriesRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/api/hello': typeof ApiHelloRoute
+  '/api/upload': typeof ApiUploadRoute
+  '/_main/': typeof MainIndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/_main/blogs_/$slug': typeof MainBlogsSlugRoute
+  '/_main/departments_/$slug': typeof MainDepartmentsSlugRoute
+  '/_main/doctors_/$slug': typeof MainDoctorsSlugRoute
+  '/_main/galleries_/$slug': typeof MainGalleriesSlugRoute
+  '/admin/blog-categories_/new': typeof AdminBlogCategoriesNewRoute
+  '/admin/blogs_/new': typeof AdminBlogsNewRoute
+  '/admin/departments_/new': typeof AdminDepartmentsNewRoute
+  '/admin/doctors_/new': typeof AdminDoctorsNewRoute
+  '/admin/galleries_/new': typeof AdminGalleriesNewRoute
+  '/admin/users_/$id': typeof AdminUsersIdRoute
+  '/admin/users_/new': typeof AdminUsersNewRoute
+  '/api/public/$': typeof ApiPublicSplatRoute
+  '/admin/blog-categories_/$id/edit': typeof AdminBlogCategoriesIdEditRoute
+  '/admin/blogs_/$id/edit': typeof AdminBlogsIdEditRoute
+  '/admin/departments_/$id/edit': typeof AdminDepartmentsIdEditRoute
+  '/admin/doctors_/$id/edit': typeof AdminDoctorsIdEditRoute
+  '/admin/galleries_/$id/edit': typeof AdminGalleriesIdEditRoute
+}
+export interface FileRouteTypes {
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/about'
+    | '/appointment'
+    | '/blogs'
+    | '/contact'
+    | '/doctors'
+    | '/galleries'
+    | '/login'
+    | '/services'
+    | '/admin/blog-categories'
+    | '/admin/blogs'
+    | '/admin/contact-entries'
+    | '/admin/departments'
+    | '/admin/doctors'
+    | '/admin/galleries'
+    | '/admin/users'
+    | '/api/hello'
+    | '/api/upload'
+    | '/admin/'
+    | '/blogs/$slug'
+    | '/departments/$slug'
+    | '/doctors/$slug'
+    | '/galleries/$slug'
+    | '/admin/blog-categories/new'
+    | '/admin/blogs/new'
+    | '/admin/departments/new'
+    | '/admin/doctors/new'
+    | '/admin/galleries/new'
+    | '/admin/users/$id'
+    | '/admin/users/new'
+    | '/api/public/$'
+    | '/admin/blog-categories/$id/edit'
+    | '/admin/blogs/$id/edit'
+    | '/admin/departments/$id/edit'
+    | '/admin/doctors/$id/edit'
+    | '/admin/galleries/$id/edit'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/about'
+    | '/appointment'
+    | '/blogs'
+    | '/contact'
+    | '/doctors'
+    | '/galleries'
+    | '/login'
+    | '/services'
+    | '/admin/blog-categories'
+    | '/admin/blogs'
+    | '/admin/contact-entries'
+    | '/admin/departments'
+    | '/admin/doctors'
+    | '/admin/galleries'
+    | '/admin/users'
+    | '/api/hello'
+    | '/api/upload'
+    | '/'
+    | '/admin'
+    | '/blogs/$slug'
+    | '/departments/$slug'
+    | '/doctors/$slug'
+    | '/galleries/$slug'
+    | '/admin/blog-categories/new'
+    | '/admin/blogs/new'
+    | '/admin/departments/new'
+    | '/admin/doctors/new'
+    | '/admin/galleries/new'
+    | '/admin/users/$id'
+    | '/admin/users/new'
+    | '/api/public/$'
+    | '/admin/blog-categories/$id/edit'
+    | '/admin/blogs/$id/edit'
+    | '/admin/departments/$id/edit'
+    | '/admin/doctors/$id/edit'
+    | '/admin/galleries/$id/edit'
+  id:
+    | '__root__'
+    | '/_main'
+    | '/admin'
+    | '/_main/about'
+    | '/_main/appointment'
+    | '/_main/blogs'
+    | '/_main/contact'
+    | '/_main/doctors'
+    | '/_main/galleries'
+    | '/_main/login'
+    | '/_main/services'
+    | '/admin/blog-categories'
+    | '/admin/blogs'
+    | '/admin/contact-entries'
+    | '/admin/departments'
+    | '/admin/doctors'
+    | '/admin/galleries'
+    | '/admin/users'
+    | '/api/hello'
+    | '/api/upload'
+    | '/_main/'
+    | '/admin/'
+    | '/_main/blogs_/$slug'
+    | '/_main/departments_/$slug'
+    | '/_main/doctors_/$slug'
+    | '/_main/galleries_/$slug'
+    | '/admin/blog-categories_/new'
+    | '/admin/blogs_/new'
+    | '/admin/departments_/new'
+    | '/admin/doctors_/new'
+    | '/admin/galleries_/new'
+    | '/admin/users_/$id'
+    | '/admin/users_/new'
+    | '/api/public/$'
+    | '/admin/blog-categories_/$id/edit'
+    | '/admin/blogs_/$id/edit'
+    | '/admin/departments_/$id/edit'
+    | '/admin/doctors_/$id/edit'
+    | '/admin/galleries_/$id/edit'
+  fileRoutesById: FileRoutesById
+}
+export interface RootRouteChildren {
+  MainRouteRoute: typeof MainRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  ApiHelloRoute: typeof ApiHelloRoute
+  ApiUploadRoute: typeof ApiUploadRoute
+  ApiPublicSplatRoute: typeof ApiPublicSplatRoute
+}
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/_main': {
       id: '/_main'
       path: ''
-      fullPath: ''
-      preLoaderRoute: typeof MainRouteImport
-      parentRoute: typeof rootRoute
+      fullPath: '/'
+      preLoaderRoute: typeof MainRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin': {
       id: '/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRoute
-    }
-    '/_main/about': {
-      id: '/_main/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof MainAboutImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/appointment': {
-      id: '/_main/appointment'
-      path: '/appointment'
-      fullPath: '/appointment'
-      preLoaderRoute: typeof MainAppointmentImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/blogs': {
-      id: '/_main/blogs'
-      path: '/blogs'
-      fullPath: '/blogs'
-      preLoaderRoute: typeof MainBlogsImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/contact': {
-      id: '/_main/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof MainContactImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/doctors': {
-      id: '/_main/doctors'
-      path: '/doctors'
-      fullPath: '/doctors'
-      preLoaderRoute: typeof MainDoctorsImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/galleries': {
-      id: '/_main/galleries'
-      path: '/galleries'
-      fullPath: '/galleries'
-      preLoaderRoute: typeof MainGalleriesImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/login': {
-      id: '/_main/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof MainLoginImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/_main/services': {
-      id: '/_main/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof MainServicesImport
-      parentRoute: typeof MainRouteImport
-    }
-    '/admin/blog-categories': {
-      id: '/admin/blog-categories'
-      path: '/blog-categories'
-      fullPath: '/admin/blog-categories'
-      preLoaderRoute: typeof AdminBlogCategoriesImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/blogs': {
-      id: '/admin/blogs'
-      path: '/blogs'
-      fullPath: '/admin/blogs'
-      preLoaderRoute: typeof AdminBlogsImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/contact-entries': {
-      id: '/admin/contact-entries'
-      path: '/contact-entries'
-      fullPath: '/admin/contact-entries'
-      preLoaderRoute: typeof AdminContactEntriesImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/departments': {
-      id: '/admin/departments'
-      path: '/departments'
-      fullPath: '/admin/departments'
-      preLoaderRoute: typeof AdminDepartmentsImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/doctors': {
-      id: '/admin/doctors'
-      path: '/doctors'
-      fullPath: '/admin/doctors'
-      preLoaderRoute: typeof AdminDoctorsImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/galleries': {
-      id: '/admin/galleries'
-      path: '/galleries'
-      fullPath: '/admin/galleries'
-      preLoaderRoute: typeof AdminGalleriesImport
-      parentRoute: typeof AdminRouteImport
-    }
-    '/admin/users': {
-      id: '/admin/users'
-      path: '/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_main/': {
       id: '/_main/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof MainIndexImport
-      parentRoute: typeof MainRouteImport
+      preLoaderRoute: typeof MainIndexRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/about': {
+      id: '/_main/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof MainAboutRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/appointment': {
+      id: '/_main/appointment'
+      path: '/appointment'
+      fullPath: '/appointment'
+      preLoaderRoute: typeof MainAppointmentRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/blogs': {
+      id: '/_main/blogs'
+      path: '/blogs'
+      fullPath: '/blogs'
+      preLoaderRoute: typeof MainBlogsRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/contact': {
+      id: '/_main/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof MainContactRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/doctors': {
+      id: '/_main/doctors'
+      path: '/doctors'
+      fullPath: '/doctors'
+      preLoaderRoute: typeof MainDoctorsRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/galleries': {
+      id: '/_main/galleries'
+      path: '/galleries'
+      fullPath: '/galleries'
+      preLoaderRoute: typeof MainGalleriesRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/login': {
+      id: '/_main/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof MainLoginRouteImport
+      parentRoute: typeof MainRouteRoute
+    }
+    '/_main/services': {
+      id: '/_main/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof MainServicesRouteImport
+      parentRoute: typeof MainRouteRoute
     }
     '/admin/': {
       id: '/admin/'
       path: '/'
       fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/blog-categories': {
+      id: '/admin/blog-categories'
+      path: '/blog-categories'
+      fullPath: '/admin/blog-categories'
+      preLoaderRoute: typeof AdminBlogCategoriesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/blogs': {
+      id: '/admin/blogs'
+      path: '/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AdminBlogsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/contact-entries': {
+      id: '/admin/contact-entries'
+      path: '/contact-entries'
+      fullPath: '/admin/contact-entries'
+      preLoaderRoute: typeof AdminContactEntriesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/departments': {
+      id: '/admin/departments'
+      path: '/departments'
+      fullPath: '/admin/departments'
+      preLoaderRoute: typeof AdminDepartmentsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/doctors': {
+      id: '/admin/doctors'
+      path: '/doctors'
+      fullPath: '/admin/doctors'
+      preLoaderRoute: typeof AdminDoctorsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/galleries': {
+      id: '/admin/galleries'
+      path: '/galleries'
+      fullPath: '/admin/galleries'
+      preLoaderRoute: typeof AdminGalleriesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/api/hello': {
+      id: '/api/hello'
+      path: '/api/hello'
+      fullPath: '/api/hello'
+      preLoaderRoute: typeof ApiHelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/upload': {
+      id: '/api/upload'
+      path: '/api/upload'
+      fullPath: '/api/upload'
+      preLoaderRoute: typeof ApiUploadRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_main/blogs_/$slug': {
       id: '/_main/blogs_/$slug'
       path: '/blogs/$slug'
       fullPath: '/blogs/$slug'
-      preLoaderRoute: typeof MainBlogsSlugImport
-      parentRoute: typeof MainRouteImport
+      preLoaderRoute: typeof MainBlogsSlugRouteImport
+      parentRoute: typeof MainRouteRoute
     }
     '/_main/departments_/$slug': {
       id: '/_main/departments_/$slug'
       path: '/departments/$slug'
       fullPath: '/departments/$slug'
-      preLoaderRoute: typeof MainDepartmentsSlugImport
-      parentRoute: typeof MainRouteImport
+      preLoaderRoute: typeof MainDepartmentsSlugRouteImport
+      parentRoute: typeof MainRouteRoute
     }
     '/_main/doctors_/$slug': {
       id: '/_main/doctors_/$slug'
       path: '/doctors/$slug'
       fullPath: '/doctors/$slug'
-      preLoaderRoute: typeof MainDoctorsSlugImport
-      parentRoute: typeof MainRouteImport
+      preLoaderRoute: typeof MainDoctorsSlugRouteImport
+      parentRoute: typeof MainRouteRoute
     }
     '/_main/galleries_/$slug': {
       id: '/_main/galleries_/$slug'
       path: '/galleries/$slug'
       fullPath: '/galleries/$slug'
-      preLoaderRoute: typeof MainGalleriesSlugImport
-      parentRoute: typeof MainRouteImport
+      preLoaderRoute: typeof MainGalleriesSlugRouteImport
+      parentRoute: typeof MainRouteRoute
     }
     '/admin/blog-categories_/new': {
       id: '/admin/blog-categories_/new'
       path: '/blog-categories/new'
       fullPath: '/admin/blog-categories/new'
-      preLoaderRoute: typeof AdminBlogCategoriesNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminBlogCategoriesNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/blogs_/new': {
       id: '/admin/blogs_/new'
       path: '/blogs/new'
       fullPath: '/admin/blogs/new'
-      preLoaderRoute: typeof AdminBlogsNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminBlogsNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/departments_/new': {
       id: '/admin/departments_/new'
       path: '/departments/new'
       fullPath: '/admin/departments/new'
-      preLoaderRoute: typeof AdminDepartmentsNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminDepartmentsNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/doctors_/new': {
       id: '/admin/doctors_/new'
       path: '/doctors/new'
       fullPath: '/admin/doctors/new'
-      preLoaderRoute: typeof AdminDoctorsNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminDoctorsNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/galleries_/new': {
       id: '/admin/galleries_/new'
       path: '/galleries/new'
       fullPath: '/admin/galleries/new'
-      preLoaderRoute: typeof AdminGalleriesNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminGalleriesNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users_/$id': {
       id: '/admin/users_/$id'
       path: '/users/$id'
       fullPath: '/admin/users/$id'
-      preLoaderRoute: typeof AdminUsersIdImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminUsersIdRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/users_/new': {
       id: '/admin/users_/new'
       path: '/users/new'
       fullPath: '/admin/users/new'
-      preLoaderRoute: typeof AdminUsersNewImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminUsersNewRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/api/public/$': {
+      id: '/api/public/$'
+      path: '/api/public/$'
+      fullPath: '/api/public/$'
+      preLoaderRoute: typeof ApiPublicSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/blog-categories_/$id/edit': {
       id: '/admin/blog-categories_/$id/edit'
       path: '/blog-categories/$id/edit'
       fullPath: '/admin/blog-categories/$id/edit'
-      preLoaderRoute: typeof AdminBlogCategoriesIdEditImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminBlogCategoriesIdEditRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/blogs_/$id/edit': {
       id: '/admin/blogs_/$id/edit'
       path: '/blogs/$id/edit'
       fullPath: '/admin/blogs/$id/edit'
-      preLoaderRoute: typeof AdminBlogsIdEditImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminBlogsIdEditRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/departments_/$id/edit': {
       id: '/admin/departments_/$id/edit'
       path: '/departments/$id/edit'
       fullPath: '/admin/departments/$id/edit'
-      preLoaderRoute: typeof AdminDepartmentsIdEditImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminDepartmentsIdEditRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/doctors_/$id/edit': {
       id: '/admin/doctors_/$id/edit'
       path: '/doctors/$id/edit'
       fullPath: '/admin/doctors/$id/edit'
-      preLoaderRoute: typeof AdminDoctorsIdEditImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminDoctorsIdEditRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/galleries_/$id/edit': {
       id: '/admin/galleries_/$id/edit'
       path: '/galleries/$id/edit'
       fullPath: '/admin/galleries/$id/edit'
-      preLoaderRoute: typeof AdminGalleriesIdEditImport
-      parentRoute: typeof AdminRouteImport
+      preLoaderRoute: typeof AdminGalleriesIdEditRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
   }
 }
-
-// Create and export the route tree
 
 interface MainRouteRouteChildren {
   MainAboutRoute: typeof MainAboutRoute
@@ -598,431 +842,22 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
-export interface FileRoutesByFullPath {
-  '': typeof MainRouteRouteWithChildren
-  '/admin': typeof AdminRouteRouteWithChildren
-  '/about': typeof MainAboutRoute
-  '/appointment': typeof MainAppointmentRoute
-  '/blogs': typeof MainBlogsRoute
-  '/contact': typeof MainContactRoute
-  '/doctors': typeof MainDoctorsRoute
-  '/galleries': typeof MainGalleriesRoute
-  '/login': typeof MainLoginRoute
-  '/services': typeof MainServicesRoute
-  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
-  '/admin/blogs': typeof AdminBlogsRoute
-  '/admin/contact-entries': typeof AdminContactEntriesRoute
-  '/admin/departments': typeof AdminDepartmentsRoute
-  '/admin/doctors': typeof AdminDoctorsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
-  '/admin/users': typeof AdminUsersRoute
-  '/': typeof MainIndexRoute
-  '/admin/': typeof AdminIndexRoute
-  '/blogs/$slug': typeof MainBlogsSlugRoute
-  '/departments/$slug': typeof MainDepartmentsSlugRoute
-  '/doctors/$slug': typeof MainDoctorsSlugRoute
-  '/galleries/$slug': typeof MainGalleriesSlugRoute
-  '/admin/blog-categories/new': typeof AdminBlogCategoriesNewRoute
-  '/admin/blogs/new': typeof AdminBlogsNewRoute
-  '/admin/departments/new': typeof AdminDepartmentsNewRoute
-  '/admin/doctors/new': typeof AdminDoctorsNewRoute
-  '/admin/galleries/new': typeof AdminGalleriesNewRoute
-  '/admin/users/$id': typeof AdminUsersIdRoute
-  '/admin/users/new': typeof AdminUsersNewRoute
-  '/admin/blog-categories/$id/edit': typeof AdminBlogCategoriesIdEditRoute
-  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
-  '/admin/departments/$id/edit': typeof AdminDepartmentsIdEditRoute
-  '/admin/doctors/$id/edit': typeof AdminDoctorsIdEditRoute
-  '/admin/galleries/$id/edit': typeof AdminGalleriesIdEditRoute
-}
-
-export interface FileRoutesByTo {
-  '/about': typeof MainAboutRoute
-  '/appointment': typeof MainAppointmentRoute
-  '/blogs': typeof MainBlogsRoute
-  '/contact': typeof MainContactRoute
-  '/doctors': typeof MainDoctorsRoute
-  '/galleries': typeof MainGalleriesRoute
-  '/login': typeof MainLoginRoute
-  '/services': typeof MainServicesRoute
-  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
-  '/admin/blogs': typeof AdminBlogsRoute
-  '/admin/contact-entries': typeof AdminContactEntriesRoute
-  '/admin/departments': typeof AdminDepartmentsRoute
-  '/admin/doctors': typeof AdminDoctorsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
-  '/admin/users': typeof AdminUsersRoute
-  '/': typeof MainIndexRoute
-  '/admin': typeof AdminIndexRoute
-  '/blogs/$slug': typeof MainBlogsSlugRoute
-  '/departments/$slug': typeof MainDepartmentsSlugRoute
-  '/doctors/$slug': typeof MainDoctorsSlugRoute
-  '/galleries/$slug': typeof MainGalleriesSlugRoute
-  '/admin/blog-categories/new': typeof AdminBlogCategoriesNewRoute
-  '/admin/blogs/new': typeof AdminBlogsNewRoute
-  '/admin/departments/new': typeof AdminDepartmentsNewRoute
-  '/admin/doctors/new': typeof AdminDoctorsNewRoute
-  '/admin/galleries/new': typeof AdminGalleriesNewRoute
-  '/admin/users/$id': typeof AdminUsersIdRoute
-  '/admin/users/new': typeof AdminUsersNewRoute
-  '/admin/blog-categories/$id/edit': typeof AdminBlogCategoriesIdEditRoute
-  '/admin/blogs/$id/edit': typeof AdminBlogsIdEditRoute
-  '/admin/departments/$id/edit': typeof AdminDepartmentsIdEditRoute
-  '/admin/doctors/$id/edit': typeof AdminDoctorsIdEditRoute
-  '/admin/galleries/$id/edit': typeof AdminGalleriesIdEditRoute
-}
-
-export interface FileRoutesById {
-  __root__: typeof rootRoute
-  '/_main': typeof MainRouteRouteWithChildren
-  '/admin': typeof AdminRouteRouteWithChildren
-  '/_main/about': typeof MainAboutRoute
-  '/_main/appointment': typeof MainAppointmentRoute
-  '/_main/blogs': typeof MainBlogsRoute
-  '/_main/contact': typeof MainContactRoute
-  '/_main/doctors': typeof MainDoctorsRoute
-  '/_main/galleries': typeof MainGalleriesRoute
-  '/_main/login': typeof MainLoginRoute
-  '/_main/services': typeof MainServicesRoute
-  '/admin/blog-categories': typeof AdminBlogCategoriesRoute
-  '/admin/blogs': typeof AdminBlogsRoute
-  '/admin/contact-entries': typeof AdminContactEntriesRoute
-  '/admin/departments': typeof AdminDepartmentsRoute
-  '/admin/doctors': typeof AdminDoctorsRoute
-  '/admin/galleries': typeof AdminGalleriesRoute
-  '/admin/users': typeof AdminUsersRoute
-  '/_main/': typeof MainIndexRoute
-  '/admin/': typeof AdminIndexRoute
-  '/_main/blogs_/$slug': typeof MainBlogsSlugRoute
-  '/_main/departments_/$slug': typeof MainDepartmentsSlugRoute
-  '/_main/doctors_/$slug': typeof MainDoctorsSlugRoute
-  '/_main/galleries_/$slug': typeof MainGalleriesSlugRoute
-  '/admin/blog-categories_/new': typeof AdminBlogCategoriesNewRoute
-  '/admin/blogs_/new': typeof AdminBlogsNewRoute
-  '/admin/departments_/new': typeof AdminDepartmentsNewRoute
-  '/admin/doctors_/new': typeof AdminDoctorsNewRoute
-  '/admin/galleries_/new': typeof AdminGalleriesNewRoute
-  '/admin/users_/$id': typeof AdminUsersIdRoute
-  '/admin/users_/new': typeof AdminUsersNewRoute
-  '/admin/blog-categories_/$id/edit': typeof AdminBlogCategoriesIdEditRoute
-  '/admin/blogs_/$id/edit': typeof AdminBlogsIdEditRoute
-  '/admin/departments_/$id/edit': typeof AdminDepartmentsIdEditRoute
-  '/admin/doctors_/$id/edit': typeof AdminDoctorsIdEditRoute
-  '/admin/galleries_/$id/edit': typeof AdminGalleriesIdEditRoute
-}
-
-export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | ''
-    | '/admin'
-    | '/about'
-    | '/appointment'
-    | '/blogs'
-    | '/contact'
-    | '/doctors'
-    | '/galleries'
-    | '/login'
-    | '/services'
-    | '/admin/blog-categories'
-    | '/admin/blogs'
-    | '/admin/contact-entries'
-    | '/admin/departments'
-    | '/admin/doctors'
-    | '/admin/galleries'
-    | '/admin/users'
-    | '/'
-    | '/admin/'
-    | '/blogs/$slug'
-    | '/departments/$slug'
-    | '/doctors/$slug'
-    | '/galleries/$slug'
-    | '/admin/blog-categories/new'
-    | '/admin/blogs/new'
-    | '/admin/departments/new'
-    | '/admin/doctors/new'
-    | '/admin/galleries/new'
-    | '/admin/users/$id'
-    | '/admin/users/new'
-    | '/admin/blog-categories/$id/edit'
-    | '/admin/blogs/$id/edit'
-    | '/admin/departments/$id/edit'
-    | '/admin/doctors/$id/edit'
-    | '/admin/galleries/$id/edit'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/about'
-    | '/appointment'
-    | '/blogs'
-    | '/contact'
-    | '/doctors'
-    | '/galleries'
-    | '/login'
-    | '/services'
-    | '/admin/blog-categories'
-    | '/admin/blogs'
-    | '/admin/contact-entries'
-    | '/admin/departments'
-    | '/admin/doctors'
-    | '/admin/galleries'
-    | '/admin/users'
-    | '/'
-    | '/admin'
-    | '/blogs/$slug'
-    | '/departments/$slug'
-    | '/doctors/$slug'
-    | '/galleries/$slug'
-    | '/admin/blog-categories/new'
-    | '/admin/blogs/new'
-    | '/admin/departments/new'
-    | '/admin/doctors/new'
-    | '/admin/galleries/new'
-    | '/admin/users/$id'
-    | '/admin/users/new'
-    | '/admin/blog-categories/$id/edit'
-    | '/admin/blogs/$id/edit'
-    | '/admin/departments/$id/edit'
-    | '/admin/doctors/$id/edit'
-    | '/admin/galleries/$id/edit'
-  id:
-    | '__root__'
-    | '/_main'
-    | '/admin'
-    | '/_main/about'
-    | '/_main/appointment'
-    | '/_main/blogs'
-    | '/_main/contact'
-    | '/_main/doctors'
-    | '/_main/galleries'
-    | '/_main/login'
-    | '/_main/services'
-    | '/admin/blog-categories'
-    | '/admin/blogs'
-    | '/admin/contact-entries'
-    | '/admin/departments'
-    | '/admin/doctors'
-    | '/admin/galleries'
-    | '/admin/users'
-    | '/_main/'
-    | '/admin/'
-    | '/_main/blogs_/$slug'
-    | '/_main/departments_/$slug'
-    | '/_main/doctors_/$slug'
-    | '/_main/galleries_/$slug'
-    | '/admin/blog-categories_/new'
-    | '/admin/blogs_/new'
-    | '/admin/departments_/new'
-    | '/admin/doctors_/new'
-    | '/admin/galleries_/new'
-    | '/admin/users_/$id'
-    | '/admin/users_/new'
-    | '/admin/blog-categories_/$id/edit'
-    | '/admin/blogs_/$id/edit'
-    | '/admin/departments_/$id/edit'
-    | '/admin/doctors_/$id/edit'
-    | '/admin/galleries_/$id/edit'
-  fileRoutesById: FileRoutesById
-}
-
-export interface RootRouteChildren {
-  MainRouteRoute: typeof MainRouteRouteWithChildren
-  AdminRouteRoute: typeof AdminRouteRouteWithChildren
-}
-
 const rootRouteChildren: RootRouteChildren = {
   MainRouteRoute: MainRouteRouteWithChildren,
   AdminRouteRoute: AdminRouteRouteWithChildren,
+  ApiHelloRoute: ApiHelloRoute,
+  ApiUploadRoute: ApiUploadRoute,
+  ApiPublicSplatRoute: ApiPublicSplatRoute,
 }
-
-export const routeTree = rootRoute
+export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
 
-/* ROUTE_MANIFEST_START
-{
-  "routes": {
-    "__root__": {
-      "filePath": "__root.tsx",
-      "children": [
-        "/_main",
-        "/admin"
-      ]
-    },
-    "/_main": {
-      "filePath": "_main/route.tsx",
-      "children": [
-        "/_main/about",
-        "/_main/appointment",
-        "/_main/blogs",
-        "/_main/contact",
-        "/_main/doctors",
-        "/_main/galleries",
-        "/_main/login",
-        "/_main/services",
-        "/_main/",
-        "/_main/blogs_/$slug",
-        "/_main/departments_/$slug",
-        "/_main/doctors_/$slug",
-        "/_main/galleries_/$slug"
-      ]
-    },
-    "/admin": {
-      "filePath": "admin/route.tsx",
-      "children": [
-        "/admin/blog-categories",
-        "/admin/blogs",
-        "/admin/contact-entries",
-        "/admin/departments",
-        "/admin/doctors",
-        "/admin/galleries",
-        "/admin/users",
-        "/admin/",
-        "/admin/blog-categories_/new",
-        "/admin/blogs_/new",
-        "/admin/departments_/new",
-        "/admin/doctors_/new",
-        "/admin/galleries_/new",
-        "/admin/users_/$id",
-        "/admin/users_/new",
-        "/admin/blog-categories_/$id/edit",
-        "/admin/blogs_/$id/edit",
-        "/admin/departments_/$id/edit",
-        "/admin/doctors_/$id/edit",
-        "/admin/galleries_/$id/edit"
-      ]
-    },
-    "/_main/about": {
-      "filePath": "_main/about.tsx",
-      "parent": "/_main"
-    },
-    "/_main/appointment": {
-      "filePath": "_main/appointment.tsx",
-      "parent": "/_main"
-    },
-    "/_main/blogs": {
-      "filePath": "_main/blogs.tsx",
-      "parent": "/_main"
-    },
-    "/_main/contact": {
-      "filePath": "_main/contact.tsx",
-      "parent": "/_main"
-    },
-    "/_main/doctors": {
-      "filePath": "_main/doctors.tsx",
-      "parent": "/_main"
-    },
-    "/_main/galleries": {
-      "filePath": "_main/galleries.tsx",
-      "parent": "/_main"
-    },
-    "/_main/login": {
-      "filePath": "_main/login.tsx",
-      "parent": "/_main"
-    },
-    "/_main/services": {
-      "filePath": "_main/services.tsx",
-      "parent": "/_main"
-    },
-    "/admin/blog-categories": {
-      "filePath": "admin/blog-categories.tsx",
-      "parent": "/admin"
-    },
-    "/admin/blogs": {
-      "filePath": "admin/blogs.tsx",
-      "parent": "/admin"
-    },
-    "/admin/contact-entries": {
-      "filePath": "admin/contact-entries.tsx",
-      "parent": "/admin"
-    },
-    "/admin/departments": {
-      "filePath": "admin/departments.tsx",
-      "parent": "/admin"
-    },
-    "/admin/doctors": {
-      "filePath": "admin/doctors.tsx",
-      "parent": "/admin"
-    },
-    "/admin/galleries": {
-      "filePath": "admin/galleries.tsx",
-      "parent": "/admin"
-    },
-    "/admin/users": {
-      "filePath": "admin/users.tsx",
-      "parent": "/admin"
-    },
-    "/_main/": {
-      "filePath": "_main/index.tsx",
-      "parent": "/_main"
-    },
-    "/admin/": {
-      "filePath": "admin/index.tsx",
-      "parent": "/admin"
-    },
-    "/_main/blogs_/$slug": {
-      "filePath": "_main/blogs_.$slug.tsx",
-      "parent": "/_main"
-    },
-    "/_main/departments_/$slug": {
-      "filePath": "_main/departments_.$slug.tsx",
-      "parent": "/_main"
-    },
-    "/_main/doctors_/$slug": {
-      "filePath": "_main/doctors_.$slug.tsx",
-      "parent": "/_main"
-    },
-    "/_main/galleries_/$slug": {
-      "filePath": "_main/galleries_.$slug.tsx",
-      "parent": "/_main"
-    },
-    "/admin/blog-categories_/new": {
-      "filePath": "admin/blog-categories_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/blogs_/new": {
-      "filePath": "admin/blogs_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/departments_/new": {
-      "filePath": "admin/departments_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/doctors_/new": {
-      "filePath": "admin/doctors_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/galleries_/new": {
-      "filePath": "admin/galleries_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/users_/$id": {
-      "filePath": "admin/users_.$id.tsx",
-      "parent": "/admin"
-    },
-    "/admin/users_/new": {
-      "filePath": "admin/users_.new.tsx",
-      "parent": "/admin"
-    },
-    "/admin/blog-categories_/$id/edit": {
-      "filePath": "admin/blog-categories_.$id.edit.tsx",
-      "parent": "/admin"
-    },
-    "/admin/blogs_/$id/edit": {
-      "filePath": "admin/blogs_.$id.edit.tsx",
-      "parent": "/admin"
-    },
-    "/admin/departments_/$id/edit": {
-      "filePath": "admin/departments_.$id.edit.tsx",
-      "parent": "/admin"
-    },
-    "/admin/doctors_/$id/edit": {
-      "filePath": "admin/doctors_.$id.edit.tsx",
-      "parent": "/admin"
-    },
-    "/admin/galleries_/$id/edit": {
-      "filePath": "admin/galleries_.$id.edit.tsx",
-      "parent": "/admin"
-    }
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }
-ROUTE_MANIFEST_END */

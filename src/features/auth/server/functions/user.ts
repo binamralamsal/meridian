@@ -1,6 +1,6 @@
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { getHeader } from "@tanstack/react-start/server";
+import { getRequestHeader } from "@tanstack/react-start/server";
 
 import { loginUserSchema } from "../../auth.schema";
 import { getIPAddress } from "../use-cases/location";
@@ -46,7 +46,7 @@ export const loginUserFn = createServerFn({ method: "POST" })
     if (!isPasswordValid) return { status: "ERROR", message: errorMessage };
 
     const ip = getIPAddress() || "0.0.0.0";
-    const userAgent = getHeader("user-agent");
+    const userAgent = getRequestHeader("user-agent");
 
     if (!userAgent)
       return { status: "ERROR", message: "Invalid Login Attempt" };

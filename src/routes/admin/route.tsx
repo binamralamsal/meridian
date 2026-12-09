@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getCookie } from "@tanstack/react-start/server";
 
 import { AdminSidebar } from "@/components/admin-sidebar";
+import { ThemeProvider } from "@/components/theme-provider";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 import { currentUserOptions } from "@/features/auth/auth.queries";
@@ -32,13 +33,20 @@ function RouteComponent() {
   const { defaultOpen } = Route.useLoaderData();
 
   return (
-    <ConfirmProvider>
-      <SidebarProvider defaultOpen={defaultOpen}>
-        <AdminSidebar />
-        <SidebarInset>
-          <Outlet />
-        </SidebarInset>
-      </SidebarProvider>
-    </ConfirmProvider>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="light"
+      enableSystem
+      disableTransitionOnChange
+    >
+      <ConfirmProvider>
+        <SidebarProvider defaultOpen={defaultOpen}>
+          <AdminSidebar />
+          <SidebarInset>
+            <Outlet />
+          </SidebarInset>
+        </SidebarProvider>
+      </ConfirmProvider>
+    </ThemeProvider>
   );
 }
