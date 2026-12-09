@@ -1,11 +1,8 @@
 import maxmind, { CityResponse } from "maxmind";
-import path from "path";
-import { fileURLToPath } from "url";
+import path from "node:path";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const maxmindDbPath =
+  process.env.MAXMIND_DB_PATH ??
+  path.resolve(process.cwd(), ".maxmind", "GeoLite2-City.mmdb");
 
-export const openMaxmind = () =>
-  maxmind.open<CityResponse>(
-    path.join(__dirname, "..", "..", ".maxmind", "GeoLite2-City.mmdb"),
-  );
+export const openMaxmind = () => maxmind.open<CityResponse>(maxmindDbPath);
